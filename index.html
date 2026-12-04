@@ -42,6 +42,23 @@
 .fr h4{color:#fff;font-size:14.5px}.fr p{font-size:12.5px;color:#93a4c2;margin:4px 0 10px}.fi{display:flex;gap:6px;flex-wrap:wrap}
 .rules{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:14px}
 .rule{font-size:12.5px;color:#aebbd2;padding-top:8px;border-top:1px solid #1b2640}.rule b{color:#c8aa6e;display:block;font-size:13px}
+/* team plan */
+.role-owner{display:block;color:var(--rc);font-size:18px;line-height:1.2;margin:5px 0 7px}
+.plan-note{font-size:13px;color:#aebbd2;background:#101a2d;border:1px solid #273553;border-left:3px solid #c8aa6e;border-radius:9px;padding:11px 14px;margin:14px 0 18px}
+.playbook{background:#0c1322;border:1px solid #1b2640;border-radius:14px;overflow:hidden}
+.pb-head,.pb-row{display:grid;grid-template-columns:170px 1fr 1fr;gap:18px;align-items:start;padding:14px 17px}
+.pb-head{background:#121c31;color:#c8aa6e;font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase}
+.pb-row{border-top:1px solid #1b2640;font-size:13px;color:#b8c7dd}
+.pb-row strong{display:block;color:#fff;font-size:15px}.pb-row small{display:block;color:#8193b2;font-size:11px;margin-top:2px}
+.pb-row p{margin:0}.pb-row b{color:#f4ead2}
+.phase-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+.phase{background:#0c1322;border:1px solid #1b2640;border-radius:12px;padding:14px}
+.phase span{display:block;color:#c8aa6e;font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase}
+.phase h4{color:#fff;font-size:15px;margin:4px 0 7px}.phase p{font-size:12.5px;color:#aebbd2}
+.callouts{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.callouts span{font-size:12px;color:#c3cee2;background:#121c31;border:1px solid #273553;border-radius:7px;padding:6px 9px}.callouts b{color:#c8aa6e}
+.plan-note a{color:#7cc4ff}
+@media(max-width:980px){.phase-grid{grid-template-columns:1fr 1fr}.pb-head,.pb-row{grid-template-columns:130px 1fr 1fr;gap:12px}}
+@media(max-width:600px){.phase-grid{grid-template-columns:1fr}.pb-head{display:none}.pb-row{grid-template-columns:1fr;gap:7px}.pb-row p::before{display:block;color:#c8aa6e;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:2px}.pb-row p:nth-child(2)::before{content:'Cách chơi'}.pb-row p:nth-child(3)::before{content:'Khi giao tranh'}}
 /* comps */
 .comp{background:#0c1322;border:1px solid #1b2640;border-radius:16px;padding:16px;margin-bottom:18px}
 .chd{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}.chd h4{font-size:17px;color:#f4ead2}.chd span{color:#8193b2;font-size:12.5px}
@@ -185,35 +202,61 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:10px 14px
  <div class="src"><span>CN 52.6%</span><span>MB 53.1%</span></div></div></div>
 <div class="lbnote"><span>CN: dữ liệu Tencent (aramgg, arammayhem.com)</span><span>MB: metabot.gg, 30 ngày gần nhất</span><span>Thang đo 49% đến 58.5%</span></div></section>
 
-<section class="sec"><div class="sh"><h2>Chia role cho đội 5 người</h2><em>Framework</em></div>
-<p class="lead">Mỗi người giữ 1 vị trí. Vì ARAM là random, hãy dùng reroll và đổi tướng trên ghế chờ để lấp role còn thiếu.</p>
-<div class="frs"><div class="fr" style="--rc:#6aa8ff"><h4>1. Frontline</h4><p>Đỡ đòn, giữ line, chồng máu</p><div class="fi"><i class="ic s36 ic-TahmKench"></i><i class="ic s36 ic-Sett"></i><i class="ic s36 ic-Volibear"></i></div></div><div class="fr" style="--rc:#3fd1c0"><h4>2. Engage / CC</h4><p>Mở giao tranh, khóa mục tiêu</p><div class="fi"><i class="ic s36 ic-Thresh"></i><i class="ic s36 ic-Morgana"></i><i class="ic s36 ic-Leona"></i><i class="ic s36 ic-Rell"></i></div></div><div class="fr" style="--rc:#b97cff"><h4>3. Mage AP</h4><p>Poke, khống chế vùng</p><div class="fi"><i class="ic s36 ic-TwistedFate"></i><i class="ic s36 ic-Lillia"></i><i class="ic s36 ic-Ryze"></i><i class="ic s36 ic-AurelionSol"></i></div></div><div class="fr" style="--rc:#f3b33d"><h4>4. Ranged carry</h4><p>DPS ổn định, đẩy trụ</p><div class="fi"><i class="ic s36 ic-Kayle"></i><i class="ic s36 ic-Caitlyn"></i><i class="ic s36 ic-Corki"></i><i class="ic s36 ic-Lucian"></i></div></div><div class="fr" style="--rc:#ff6b6b"><h4>5. Flex</h4><p>Dọn dẹp hoặc buff team</p><div class="fi"><i class="ic s36 ic-MasterYi"></i><i class="ic s36 ic-XinZhao"></i><i class="ic s36 ic-Fiora"></i><i class="ic s36 ic-Sona"></i></div></div></div>
+<section class="sec" id="team-roles"><div class="sh"><h2>Đội hình 5 người</h2><em>Team roles</em></div>
+<p class="lead">Chia vai cố định để dễ phối hợp; tướng vẫn random. Dùng reroll và đổi tướng trên ghế chờ để đủ chống chịu, khống chế, sát thương phép và sát thương tầm xa.</p>
+<div class="frs">
+<div class="fr" style="--rc:#6aa8ff"><h4>1. Frontline</h4><strong class="role-owner">Tú</strong><p>Đứng trước, giữ vị trí cho cả đội</p><div class="fi"><i class="ic s36 ic-TahmKench"></i><i class="ic s36 ic-Sett"></i><i class="ic s36 ic-Volibear"></i></div></div>
+<div class="fr" style="--rc:#3fd1c0"><h4>2. Engage / CC</h4><strong class="role-owner">Anh Quân</strong><p>Chọn mục tiêu, mở hoặc chặn giao tranh</p><div class="fi"><i class="ic s36 ic-Thresh"></i><i class="ic s36 ic-Morgana"></i><i class="ic s36 ic-Leona"></i><i class="ic s36 ic-Rell"></i></div></div>
+<div class="fr" style="--rc:#b97cff"><h4>3. Mage AP</h4><strong class="role-owner">Đăng</strong><p>Poke, dọn lính, nối sát thương theo CC</p><div class="fi"><i class="ic s36 ic-TwistedFate"></i><i class="ic s36 ic-Lillia"></i><i class="ic s36 ic-Ryze"></i><i class="ic s36 ic-AurelionSol"></i></div></div>
+<div class="fr" style="--rc:#f3b33d"><h4>4. Ranged carry</h4><strong class="role-owner">Ted</strong><p>Giữ tầm đánh, DPS và phá trụ</p><div class="fi"><i class="ic s36 ic-Kayle"></i><i class="ic s36 ic-Caitlyn"></i><i class="ic s36 ic-Corki"></i><i class="ic s36 ic-Lucian"></i></div></div>
+<div class="fr" style="--rc:#ff6b6b"><h4>5. Flex</h4><strong class="role-owner">Tí</strong><p>Vá vai còn thiếu, bảo kê hoặc dọn dẹp</p><div class="fi"><i class="ic s36 ic-MasterYi"></i><i class="ic s36 ic-XinZhao"></i><i class="ic s36 ic-Fiora"></i><i class="ic s36 ic-Sona"></i></div></div>
+</div>
 <div class="rules">
-<div class="rule"><b>Ít nhất 1 tank</b>Thiếu frontline thì mage và xạ thủ bị lao vào ngay.</div>
-<div class="rule"><b>Cân AD và AP</b>Đội toàn AD thì đối thủ chỉ cần lên giáp.</div>
-<div class="rule"><b>2 nguồn CC cứng</b>Để tướng dọn dẹp như Yi, Yasuo vào an toàn.</div>
-<div class="rule"><b>1 tướng tầm xa</b>Để đẩy trụ và kết thúc trận sau giao tranh.</div>
-<div class="rule"><b>Augment theo vai</b>Tank lấy Tank Engine, Goliath. Giữ reroll cho lượt Prismatic.</div>
+<div class="rule"><b>Ít nhất 1 frontline</b>Tú giữ tuyến trước để Đăng và Ted có chỗ gây sát thương.</div>
+<div class="rule"><b>Cân AD và AP</b>Đăng cung cấp sát thương phép; Ted và Tí linh hoạt theo tướng nhận được.</div>
+<div class="rule"><b>2 nguồn CC cứng</b>Quân giữ nguồn chính; Tú hoặc Tí bổ sung khi chọn tướng.</div>
+<div class="rule"><b>1 tướng tầm xa</b>Ted giữ sát thương liên tục và giúp phá trụ sau giao tranh.</div>
+<div class="rule"><b>Augment theo vai</b>Ưu tiên augment hợp tướng và kế hoạch team, không ép một combo cố định.</div>
 </div></section>
 
+<section class="sec" id="team-strategy"><div class="sh"><h2>Chiến thuật team</h2><em>5 người · 1 nhịp</em></div>
+<p class="lead">Kế hoạch chung: Tú giữ tuyến, Quân ra hiệu mở, Đăng và Ted đánh cùng một mục tiêu, Tí quyết định bọc hậu hay theo vào. Mỗi giao tranh chọn một hướng: <b>đánh trước</b> khi đủ kỹ năng, hoặc <b>đánh trả</b> khi đối thủ lao vào.</p>
+<div class="playbook">
+<div class="pb-head"><span>Người / vai</span><span>Cách chơi theo trận</span><span>Khi đấu team cần nhìn gì?</span></div>
+<div class="pb-row"><div><strong>Tú</strong><small>Frontline · giữ tuyến</small></div><p>Đi trước khoảng một nhịp, đỡ poke và giữ khoảng trống trước Đăng, Ted. Chỉ tiến sâu khi Quân có thể theo.</p><p><b>Đường lao vào của đối thủ:</b> quay về chặn người lao vào carry nếu Ted bị áp sát. Đừng đuổi quá xa khi tuyến sau chưa theo kịp.</p></div>
+<div class="pb-row"><div><strong>Anh Quân</strong><small>Engage / CC · gọi mục tiêu</small></div><p>Giữ kỹ năng khống chế quan trọng, ping mục tiêu và hỏi cả đội đã sẵn sàng trước khi mở. Nếu đối thủ có sát thủ, ưu tiên giữ CC để phản mở.</p><p><b>Ai đang bị bắt và ai có thể đánh theo:</b> khóa một mục tiêu trong tầm Đăng, Ted. Sau CC đầu, báo nhịp CC tiếp theo; tránh dồn hết kỹ năng vào tanker không thể hạ.</p></div>
+<div class="pb-row"><div><strong>Đăng</strong><small>Mage AP · sát thương vùng</small></div><p>Dọn lính, cấu rỉa từ sau Tú và giữ chiêu diện rộng cho lúc Quân trói hoặc đối thủ tụ lại. Giữ vị trí để vừa đánh vừa lùi.</p><p><b>Vị trí mục tiêu bị CC:</b> nối sát thương ngay sau hiệu ứng khống chế; dùng vùng kỹ năng để cắt đường rút hoặc chặn người lao vào Ted.</p></div>
+<div class="pb-row"><div><strong>Ted</strong><small>Ranged carry · DPS / trụ</small></div><p>Đứng cạnh Đăng, sau Tú; đánh mục tiêu gần nhất mà vẫn an toàn. Giữ kỹ năng thoát thân cho người lao vào, không bước lên chỉ để đuổi một mạng.</p><p><b>Khoảng cách với frontline và CC địch:</b> báo “đánh được” hoặc “lùi”. Sau khi thắng, đi cùng đợt lính để bắn trụ; không tự đứng dưới trụ khi đồng đội đã rút.</p></div>
+<div class="pb-row"><div><strong>Tí</strong><small>Flex · vá đội hình</small></div><p>Ở chọn tướng, lấy đấu sĩ khi thiếu sát thương AD, hỗ trợ khi Ted cần bảo kê, hoặc thêm CC nếu Quân là nguồn khống chế duy nhất.</p><p><b>Vai đã chốt trong trận:</b> nếu là đấu sĩ, vào sau CC của Quân để dọn dẹp; nếu là hỗ trợ, ở gần Ted để che người lao vào. Tránh bỏ tuyến sau trống.</p></div>
+</div>
+<div class="phase-grid">
+<div class="phase"><span>01 · Chọn tướng</span><h4>Chốt 5 vai trước</h4><p>Ưu tiên đủ frontline, CC, AP và tầm xa. Tí lấp chỗ thiếu; nếu roll ra tướng khác vai, đổi người cầm tướng nhưng giữ đủ chức năng của đội.</p></div>
+<div class="phase"><span>02 · Trước giao tranh</span><h4>Giữ lính, giữ chiêu</h4><p>Đăng dọn lính, Tú đứng che, Ted cấu rỉa trong tầm an toàn. Quân chỉ gọi mở khi đồng đội còn máu, chiêu chủ lực và vị trí theo kịp.</p></div>
+<div class="phase"><span>03 · Giao tranh</span><h4>Một mục tiêu, hai lớp bảo vệ</h4><p>Quân ping mục tiêu → Tú giữ đường tiến → Đăng nối kỹ năng → Ted gây DPS. Tí chọn theo vào hoặc bảo kê. Nếu đối thủ lao trước, khóa người lao vào rồi đánh trả.</p></div>
+<div class="phase"><span>04 · Sau giao tranh</span><h4>Đẩy cùng đợt lính</h4><p>Ưu tiên sống, đẩy lính rồi lấy giáp trụ hoặc trụ. Patch 26.23 trụ có kháng cao và tăng chống chịu khi mất một mảng giáp; không ép lao trụ khi thiếu lính hoặc đội hình đã rời nhau.</p></div>
+</div>
+<div class="callouts"><span><b>Call mở:</b> Quân “mục tiêu + 3, 2, 1”</span><span><b>Call lùi:</b> Ted hoặc Đăng báo bị áp sát</span><span><b>Không mở:</b> carry chưa tới, thiếu chiêu hoặc máu thấp</span><span><b>Headliner:</b> xem hiệu ứng từng trận trước khi lao vào</span></div>
+<div class="plan-note"><b>Cập nhật theo patch 26.23:</b> Riot bổ sung augment cho tank, 4 Headliner mới và giáp trụ cho trụ ngoài/trụ nhà lính. Chiến thuật trên là cách phối hợp đề xuất cho nhóm 5 người, không phải đội hình có win rate đo sẵn. <a href="https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-23-notes/" target="_blank" rel="noopener noreferrer">Xem ghi chú patch chính thức</a>.</div>
+</section>
+
 <section class="sec"><div class="sh"><h2>3 đội hình mẫu</h2><em>Team comps</em></div>
-<p class="lead">Tú dựng từ tier list và khung role ở trên. Đây không phải số liệu win rate của cả đội.</p>
+<p class="lead">Ba cách xếp tướng theo đúng vai của Tú, anh Quân, Đăng, Ted và Tí. Đây là ví dụ phối hợp, không phải số liệu win rate của cả đội.</p>
 <div class="comp"><div class="chd"><h4>A. Tường thành + Carry scale</h4><span>An toàn nhất, hợp mọi trận random</span></div><div class="lineup"><div class="por sp-TahmKench" style="background-position:55% 20%;--rc:#6aa8ff">
-  <div class="poro"></div><div class="pot"><span class="pr">Tank</span><b>Tahm Kench</b><p>Đứng trước, chồng máu Heartsteel, nuốt cứu carry</p></div></div><div class="por sp-Thresh" style="background-position:72% 20%;--rc:#3fd1c0">
-  <div class="poro"></div><div class="pot"><span class="pr">Engage</span><b>Thresh</b><p>Móc mở giao tranh, lồng đèn kéo đồng đội về</p></div></div><div class="por sp-TwistedFate" style="background-position:82% 20%;--rc:#b97cff">
-  <div class="poro"></div><div class="pot"><span class="pr">Mage AP</span><b>Twisted Fate</b><p>Thẻ vàng khóa mục tiêu, burst phép</p></div></div><div class="por sp-Kayle" style="background-position:72% 20%;--rc:#f3b33d">
-  <div class="poro"></div><div class="pot"><span class="pr">Xạ thủ</span><b>Kayle</b><p>Scale lên late, DPS chính</p></div></div><div class="por sp-MasterYi" style="background-position:80% 20%;--rc:#ff6b6b">
-  <div class="poro"></div><div class="pot"><span class="pr">Đấu sĩ</span><b>Master Yi</b><p>Vào sau khi đối thủ dùng hết CC, dọn dẹp</p></div></div></div><div class="logic">Logic: 2 tầng đỡ đòn (Tahm + Thresh) mua thời gian cho 2 carry scale (Kayle, Yi). Sát thương chia AD/AP nên đối thủ khó build giáp hay kháng phép một chiều.</div></div><div class="comp"><div class="chd"><h4>B. Poke &amp; Siege</h4><span>Mạnh khi bản đồ hẹp, đối thủ thiếu tướng lao vào</span></div><div class="lineup"><div class="por sp-Sett" style="background-position:75% 20%;--rc:#6aa8ff">
-  <div class="poro"></div><div class="pot"><span class="pr">Tank</span><b>Sett</b><p>Giữ line, chặn đường lao của đối thủ</p></div></div><div class="por sp-Morgana" style="background-position:72% 20%;--rc:#3fd1c0">
-  <div class="poro"></div><div class="pot"><span class="pr">Engage</span><b>Morgana</b><p>Trói Q, khiên phép bảo kê carry</p></div></div><div class="por sp-Lillia" style="background-position:62% 20%;--rc:#b97cff">
-  <div class="poro"></div><div class="pot"><span class="pr">Mage AP</span><b>Lillia</b><p>Đốt lan + ru ngủ khu vực</p></div></div><div class="por sp-Caitlyn" style="background-position:75% 20%;--rc:#f3b33d">
-  <div class="poro"></div><div class="pot"><span class="pr">Xạ thủ</span><b>Caitlyn</b><p>Tầm xa nhất, đẩy trụ an toàn</p></div></div><div class="por sp-Sona" style="background-position:68% 20%;--rc:#ff8fc8">
-  <div class="poro"></div><div class="pot"><span class="pr">Hỗ trợ</span><b>Sona</b><p>Hồi máu, tăng tốc, R choáng diện rộng</p></div></div></div><div class="logic">Logic: rút máu đối thủ trước giao tranh, Sona hồi lại phần mình mất. Đối thủ phải lao vào trong thế bất lợi, lúc đó Sett và Morgana khóa lại.</div></div><div class="comp"><div class="chd"><h4>C. Dive all-in</h4><span>Combo hất tung cho Yasuo, thắng nhanh</span></div><div class="lineup"><div class="por sp-Volibear" style="background-position:50% 20%;--rc:#6aa8ff">
-  <div class="poro"></div><div class="pot"><span class="pr">Tank</span><b>Volibear</b><p>Lao thẳng vào backline, phá trụ đối thủ</p></div></div><div class="por sp-XinZhao" style="background-position:38% 20%;--rc:#ff6b6b">
-  <div class="poro"></div><div class="pot"><span class="pr">Đấu sĩ</span><b>Xin Zhao</b><p>E lao vào, Q hất tung kích hoạt R Yasuo</p></div></div><div class="por sp-Yasuo" style="background-position:76% 20%;--rc:#ff6b6b">
-  <div class="poro"></div><div class="pot"><span class="pr">Đấu sĩ</span><b>Yasuo</b><p>R ăn theo hất tung của Xin Zhao</p></div></div><div class="por sp-Ahri" style="background-position:76% 20%;--rc:#b97cff">
-  <div class="poro"></div><div class="pot"><span class="pr">Mage AP</span><b>Ahri</b><p>Charm bắt mục tiêu lẻ, burst phép</p></div></div><div class="por sp-Thresh" style="background-position:72% 20%;--rc:#3fd1c0">
-  <div class="poro"></div><div class="pot"><span class="pr">Engage</span><b>Thresh</b><p>Móc kéo mục tiêu vào giữa team</p></div></div></div><div class="logic">Logic: 3 nguồn lao vào cùng lúc khiến đối thủ không kịp phản ứng. Điểm yếu: nếu mở giao tranh hụt, cả đội sẽ bị phản công vì thiếu tầm xa.</div></div></section>
+  <div class="poro"></div><div class="pot"><span class="pr">Tú · Tank</span><b>Tahm Kench</b><p>Đứng trước, chồng máu Heartsteel, nuốt cứu carry</p></div></div><div class="por sp-Thresh" style="background-position:72% 20%;--rc:#3fd1c0">
+  <div class="poro"></div><div class="pot"><span class="pr">Anh Quân · Engage</span><b>Thresh</b><p>Móc mở giao tranh, lồng đèn kéo đồng đội về</p></div></div><div class="por sp-TwistedFate" style="background-position:82% 20%;--rc:#b97cff">
+  <div class="poro"></div><div class="pot"><span class="pr">Đăng · Mage AP</span><b>Twisted Fate</b><p>Thẻ vàng khóa mục tiêu, burst phép</p></div></div><div class="por sp-Kayle" style="background-position:72% 20%;--rc:#f3b33d">
+  <div class="poro"></div><div class="pot"><span class="pr">Ted · Xạ thủ</span><b>Kayle</b><p>Scale lên late, DPS chính</p></div></div><div class="por sp-MasterYi" style="background-position:80% 20%;--rc:#ff6b6b">
+  <div class="poro"></div><div class="pot"><span class="pr">Tí · Đấu sĩ</span><b>Master Yi</b><p>Vào sau khi đối thủ dùng hết CC, dọn dẹp</p></div></div></div><div class="logic">Logic: 2 tầng đỡ đòn (Tahm + Thresh) mua thời gian cho 2 carry scale (Kayle, Yi). Sát thương chia AD/AP nên đối thủ khó build giáp hay kháng phép một chiều.</div></div><div class="comp"><div class="chd"><h4>B. Poke &amp; Siege</h4><span>Mạnh khi bản đồ hẹp, đối thủ thiếu tướng lao vào</span></div><div class="lineup"><div class="por sp-Sett" style="background-position:75% 20%;--rc:#6aa8ff">
+  <div class="poro"></div><div class="pot"><span class="pr">Tú · Tank</span><b>Sett</b><p>Giữ line, chặn đường lao của đối thủ</p></div></div><div class="por sp-Morgana" style="background-position:72% 20%;--rc:#3fd1c0">
+  <div class="poro"></div><div class="pot"><span class="pr">Anh Quân · Engage</span><b>Morgana</b><p>Trói Q, khiên phép bảo kê carry</p></div></div><div class="por sp-Lillia" style="background-position:62% 20%;--rc:#b97cff">
+  <div class="poro"></div><div class="pot"><span class="pr">Đăng · Mage AP</span><b>Lillia</b><p>Đốt lan + ru ngủ khu vực</p></div></div><div class="por sp-Caitlyn" style="background-position:75% 20%;--rc:#f3b33d">
+  <div class="poro"></div><div class="pot"><span class="pr">Ted · Xạ thủ</span><b>Caitlyn</b><p>Tầm xa nhất, đẩy trụ an toàn</p></div></div><div class="por sp-Sona" style="background-position:68% 20%;--rc:#ff8fc8">
+  <div class="poro"></div><div class="pot"><span class="pr">Tí · Hỗ trợ</span><b>Sona</b><p>Hồi máu, tăng tốc, R choáng diện rộng</p></div></div></div><div class="logic">Logic: rút máu đối thủ trước giao tranh, Sona hồi lại phần mình mất. Đối thủ phải lao vào trong thế bất lợi, lúc đó Sett và Morgana khóa lại.</div></div><div class="comp"><div class="chd"><h4>C. Dive có tuyến sau</h4><span>Tú và Tí ép góc, Ted giữ DPS từ phía sau</span></div><div class="lineup"><div class="por sp-Volibear" style="background-position:50% 20%;--rc:#6aa8ff">
+  <div class="poro"></div><div class="pot"><span class="pr">Tú · Tank</span><b>Volibear</b><p>Ép góc tuyến sau, tạo khoảng trống cho team</p></div></div><div class="por sp-XinZhao" style="background-position:38% 20%;--rc:#ff6b6b">
+  <div class="poro"></div><div class="pot"><span class="pr">Tí · Đấu sĩ</span><b>Xin Zhao</b><p>Vào sau khi Quân khống chế, ép carry địch</p></div></div><div class="por sp-Kayle" style="background-position:72% 20%;--rc:#f3b33d">
+  <div class="poro"></div><div class="pot"><span class="pr">Ted · Xạ thủ</span><b>Kayle</b><p>Đánh từ sau Tú, giữ R để sống qua nhịp phản công</p></div></div><div class="por sp-Ahri" style="background-position:76% 20%;--rc:#b97cff">
+  <div class="poro"></div><div class="pot"><span class="pr">Đăng · Mage AP</span><b>Ahri</b><p>Charm bắt mục tiêu lẻ, burst phép</p></div></div><div class="por sp-Thresh" style="background-position:72% 20%;--rc:#3fd1c0">
+  <div class="poro"></div><div class="pot"><span class="pr">Anh Quân · Engage</span><b>Thresh</b><p>Móc kéo mục tiêu vào giữa team</p></div></div></div><div class="logic">Logic: Quân bắt mục tiêu, Tú và Tí chiếm khoảng trống, Đăng nối sát thương, Ted đánh từ tuyến sau. Nếu hụt khống chế đầu, cả đội lùi cùng nhau thay vì đuổi tiếp.</div></div></section>
 
 <section class="sec"><div class="sh"><h2>Tướng nên pick theo role</h2><em>Champion pool</em></div>
 <p class="lead">Mỗi card có tier ở 2 nguồn (CN, MB), win rate, augment nên chọn và item lõi. Nhãn "Khớp 2 nguồn" nghĩa là tướng xếp S hoặc A ở cả hai.</p>
